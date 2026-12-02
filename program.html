@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>תוכנית הכנס – Golan-Galilee Fungi Forum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Heebo:wght@400;500;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#faf6ef; --paper:#fff; --ink:#2b2620; --muted:#6e655a;
+  --olive:#5b6748; --olive-dark:#454f36; --olive-soft:#e7eedc;
+  --gold:#a8783f; --gold-dark:#6b4a26; --line:#c9b79c; --sand:#f3eadb;
+  --gold-grad:linear-gradient(100deg,#6b4a26 0%,#b98a4c 28%,#e2c38f 46%,#a8783f 62%,#7a5430 100%);
+  --radius:22px; --shadow:0 10px 30px rgba(80,55,25,.12);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"Heebo",system-ui,sans-serif;font-size:16px;line-height:1.55}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.logos{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0 4px;flex-wrap:wrap}
+.logos img{height:60px;width:auto}
+.logos img[src*="pitriot"]{height:41px}
+@media (max-width:600px){.logos{justify-content:center}.logos img{height:40px}.logos img[src*="pitriot"]{height:28px}}
+.std{font-family:"Archivo Black",sans-serif;font-size:clamp(34px,11vw,120px);line-height:.95;text-align:center;margin:14px 0 10px;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr}
+.photo-hero{position:relative;border-radius:6px;overflow:hidden;min-height:250px;background:#c9a774 url("img/hero.jpg") center/cover}
+.photo-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(120,80,35,.05),rgba(120,80,35,.35))}
+.photo-hero .date{position:relative;z-index:1;text-align:center;color:#fff;font-weight:800;font-size:clamp(26px,5vw,52px);padding-top:26px;text-shadow:0 0 2px #8a5a2b,2px 2px 0 #a8783f,0 6px 18px rgba(80,50,20,.45)}
+.title-card{position:relative;z-index:2;max-width:780px;margin:-120px auto 0;background:var(--paper);border-radius:28px;padding:28px 26px 24px;text-align:center;box-shadow:var(--shadow);transform:rotate(-1.2deg)}
+.title-card > div{transform:rotate(1.2deg)}
+.title-card .ff{font:500 clamp(20px,3.4vw,30px)/1.1 "Montserrat",sans-serif;color:var(--olive);margin:0 0 10px;direction:ltr}
+h1{font-weight:800;color:var(--olive);font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 6px}
+.lead{font-size:17px;color:var(--muted);margin:0}
+.lead b{color:var(--ink)}
+
+/* day headers */
+.day{margin:38px 0 14px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px}
+.day h2{margin:0;font-weight:800;color:var(--olive);font-size:clamp(22px,3.4vw,30px)}
+.day span{color:var(--muted)}
+
+/* timeline rows */
+.row{display:grid;grid-template-columns:118px 1fr;gap:14px;align-items:start;margin-top:12px}
+.time{font-weight:800;color:var(--gold-dark);direction:ltr;text-align:right;padding-top:12px;white-space:nowrap}
+.plain{background:var(--paper);border-radius:16px;padding:12px 18px;box-shadow:0 3px 10px rgba(80,55,25,.06)}
+.plain b{font-size:17px}
+.plain small{display:block;color:var(--muted)}
+.brk{background:#f7f1e6;border-radius:16px;padding:10px 18px;color:var(--muted)}
+.brk.poster{background:var(--olive-soft);color:var(--olive-dark);font-weight:700}
+.keynote{background:var(--olive);color:#fff;border-radius:18px;padding:16px 20px;box-shadow:var(--shadow)}
+.keynote .k{font:600 12px "Montserrat","Heebo",sans-serif;letter-spacing:2px;color:#e2d3b0}
+.keynote .t{font-size:19px;font-weight:700;direction:ltr;text-align:left;margin:4px 0}
+.keynote .s{direction:ltr;text-align:left;color:#e8eedd;font-size:15px}
+.keynote .r{color:#e8eedd;font-size:14px;margin-top:4px}
+
+/* parallel sessions */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sess{background:var(--paper);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column}
+.sess header{background:var(--gold-grad);color:#fff;padding:12px 18px}
+.sess header .room{font-size:13px;opacity:.95}
+.sess header h3{margin:0;font-size:20px;font-weight:800}
+.chairs{background:var(--sand);padding:7px 18px;font-size:14px;color:var(--gold-dark)}
+.chairs b{color:var(--ink)}
+.talks{list-style:none;margin:0;padding:6px 0}
+.talks li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 18px;border-bottom:1px solid #f1e8da}
+.talks li:last-child{border-bottom:none}
+.len{font-weight:800;color:var(--gold-dark);font-size:14px;padding-top:2px}
+.who{font-weight:700}
+.aff{color:var(--muted);font-size:14px}
+.ttl{font-size:15px;margin-top:2px}
+.en{direction:ltr;text-align:left;display:block;color:var(--muted);font-size:13.5px}
+.talks li.panel{background:#fbf8f2}
+.panel .ttl{font-weight:700;color:var(--olive-dark)}
+.panel ul{margin:4px 0 0;padding-inline-start:18px;font-size:14px}
+.panel ul li{display:list-item;border:none;padding:1px 0}
+@media (max-width:760px){
+  .row{grid-template-columns:1fr;gap:4px}
+  .time{padding-top:0}
+  .pair{grid-template-columns:1fr}
+}
+.rooms{display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;color:var(--muted);font-size:15px}
+.rooms b{color:var(--ink)}
+.note{color:var(--muted);font-size:14px;margin-top:22px;text-align:center}
+.partners-t{font:600 12px "Montserrat","Heebo",sans-serif;letter-spacing:2px;color:var(--gold);margin:0 0 12px}
+.partners{display:flex;flex-wrap:wrap;gap:22px 30px;align-items:center;justify-content:center;margin-bottom:18px}
+.partners img{height:44px;width:auto}
+footer{margin-top:50px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid #eadfcd}
+@media print{
+  body{background:#fff;font-size:12px}
+  .photo-hero,.std{display:none}
+  .title-card{margin:10px auto 0;transform:none;box-shadow:none;padding:10px}
+  .title-card > div{transform:none}
+  .sess,.plain,.keynote{box-shadow:none;border:1px solid #ddd}
+  .sess,.row{break-inside:avoid}
+  .day{break-before:auto}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="logos">
+    <img src="img/logo_shamir.png" alt="Shamir Research Institute">
+    <img src="img/logo_pitriot.png" alt="PITRIOT">
+    <img src="img/logo_telhai.png" alt="Tel-Hai University">
+  </div>
+  <div class="std">PROGRAM</div>
+  <div class="photo-hero"><div class="date"><span dir="ltr">January 27–28, 2027</span></div></div>
+  <header class="title-card">
+    <div>
+      <p class="ff">Golan-Galilee Fungi Forum</p>
+      <h1>תוכנית הכנס</h1>
+      <p class="lead"><b>פורום פטריות גולן–גליל</b> · 27–28 בינואר 2027 · קצרין, רמת הגולן</p>
+      <div class="rooms" style="justify-content:center">
+        <span><b>אודיטוריום תל-חי</b> · קמפוס אוהלו</span>
+        <span><b>אולם כנסים</b> · מכון שמיר למחקר</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="day"><h2>יום רביעי, 27 בינואר 2027</h2><span>יום מדעי ומקצועי</span></div>
+  <div id="day1"></div>
+
+  <div class="day"><h2>יום חמישי, 28 בינואר 2027</h2><span>סיורי היכרות ושיתופי פעולה</span></div>
+  <div class="row"><div class="time">10:00</div><div class="plain"><b>התארגנות ופריסה</b><small>פתיחה משותפת ונטוורקינג</small></div></div>
+  <div class="row"><div class="time"></div><div class="plain"><b>סיורי היכרות</b><small>יציאה בשלוש קבוצות לסיורים מודרכים ביער אודם, רמת הגולן</small></div></div>
+
+  <p class="note">התוכנית עשויה להשתנות.</p>
+</main>
+
+<footer>
+  <p class="partners-t">בשיתוף ובתמיכת</p>
+  <div class="partners">
+    <img src="img/logo_migal.png" alt="מיגל – מכון למחקר מדעי בגליל">
+    <img src="img/logo_kkl.png" alt="קק״ל">
+    <img src="img/logo_mop_zafon.png" alt="מו״פ צפון">
+    <img src="img/logo_golan.png" alt="מועצה אזורית גולן">
+    <img src="img/logo_katzrin.png" alt="קצרין">
+  </div>
+  Golan-Galilee Fungi Forum · 27–28.1.2027 · קצרין, רמת הגולן
+</footer>
+
+<script>
+const AUD = "אודיטוריום תל-חי", SHAMIR = "אולם כנסים, מכון שמיר";
+const TH = "אוניברסיטת קרית שמונה–תל חי";
+
+/* ===== Program data (edit here) =====
+   t = talk: [minutes, speaker, affiliation, title, English title (optional)]
+   p = panel: [minutes, title, lead (affiliation), [participants]] */
+const S = {
+  food:{ name:"גידול וביומסה", room:AUD, chairs:"דן לבנון, סגולה מוצפי", items:[
+    ["t",15,"עופר דנאי","חוות השמפיניון, זרעית","גידול פטריות מאכל בישראל: עבר, הווה ועתיד"],
+    ["t",15,"סגולה מוצפי",TH+" ומיגל","איקלום פטריית המורל בתנאים מבוקרים והתבססות פטריות זרות"],
+    ["t",15,"ירון שיטרית","אוניברסיטת בן-גוריון בנגב","שיתוף פעולה בין חיידקי קרקע לפטריית אקטומיקוריזה כמהת המדבר חיוני להספקת זרחן אורגני לצמח"],
+    ["t",15,"רותם כהנוביץ","תפטיריום (Taftirium)","מפסולת לערך: הנדסת מטבוליזם פטרייתי באמצעות תכנון מצע"],
+    ["t",15,"ברק דרור","Solid Fermentation Innovation","גידול תפטיר לפיתוח חלבון אלטרנטיבי: פערי ידע ויצירת סטנדרט לקידום התחום"],
+    ["p",20,"פאנל מזון ופטריות – פודטק","בן שחר (מכון שמיר למחקר)",["אריאל שקלני (Labs by GFI Israel)","רז חממי (נבגים – NEVAGIM)","סם דהן","יוסי הלוי"]] ]},
+  citizen:{ name:"מדע אזרחי", room:SHAMIR, chairs:"יסמין רייזנר, איילת שביט", items:[
+    ["t",15,"יסמין רייזנר ומרצ׳י אדרי","מכון שמיר למחקר","שילוב אזרחים, מומחים וסימולציות שדה לשיפור ניטור הטבע: הוכחת היתכנות עם פטריות בר ביערות קק״ל"],
+    ["t",15,"ריקי ענתבי","האוניברסיטה העברית בירושלים","בין ידע מסורתי למצטבר: מבט אנתרופולוגי על ליקוט פטריות בישראל"],
+    ["t",15,"ששון זערור","אקדמיה בכיכר (תל-חי)","התפטיר האנושי: סיפור של הדבקה המונית – כשהמיקולוגיה יוצאת לקהילה, סוחפת את החוקרים ומצמיחה שיתוף פעולה חוצה ארגונים"],
+    ["t",15,"טלי קוסובסקי","עמותת פטריות הבר / האוניברסיטה העברית","עמותת פטריות הבר ואיך מתבצע גיוס הקהילה לתמיכה בפרויקטים מדעיים"],
+    ["t",30,"אלינוער שביט","האגודה המיקולוגית של צפון אמריקה (NAMA)","עולם של קשרי גומלין מחייב מדע ללא חומות: המחקר המיקולוגי בארצות הברית כמודל לשיתוף פעולה מדעי","An Interconnected World Requires Science Without Walls: Mycological Research in the United States as a Model for Scientific Collaboration"] ]},
+  health:{ name:"פטריות בחולי ובריאות האדם", room:AUD, chairs:"עופרי לוי, סולימן חטיב", items:[
+    ["t",15,"עופרי לוי",TH,"פתוגנים אנושיים וצמחים: פענוח התגובה של פטריות פתוגניות לחומרי הגנה טבעיים"],
+    ["t",15,"פייגה מגזל",TH,"לא כל הפטריות מותססות באותו אופן: קורדיספס מותססת יותר מריישי במודל מעי אנושי במבחנה"],
+    ["t",15,"סולימן חטיב",TH,"פסולת מוצקה מבתי בד לשמן זית מעודדת מגוון מועיל של מטבוליטים ייחודיים לפטריות, כפי שנחשף באמצעות אסטרטגיות מטבולומיקה חישובית"],
+    ["t",15,"ג׳מאל מחאג׳נה",TH,"פטריות מרפא כמקור למעכבים של לוקמיה מיאלואידית כרונית (CML) עמידה לתרופות"],
+    ["t",15,"דליה לוינסון","מכון שמיר למחקר","הרעלות מפטריות הבר בישראל"],
+    ["t",20,"ניר אושרוב","אוניברסיטת תל אביב","","The surprising way in which Aspergillus fumigatus developed triazole antifungal resistance"] ]},
+  ecology:{ name:"אקולוגיה", room:SHAMIR, chairs:"ניצן בר שמואל, עידן פרמן", items:[
+    ["t",15,"עידן פרמן",TH+" ומיגל","שימוש בפסולת חקלאית ויער לשימוש דו-תכליתי: גידול פטריות מאכל וייצור מזון לבעלי חיים"],
+    ["t",15,"איתי אופטובסקי",TH,"השפעת פטריות צוף על מאביקים"],
+    ["t",15,"אלעד גילאון","הפקולטה לחקלאות, האוניברסיטה העברית","מיני פטריות חדשים לישראל (ולמדע)"],
+    ["t",15,"ליאורה שאלתיאל-הרפז",TH+" ומיגל","זבוב החייל השחור והפטריות: אוכל אותן, נלחם בהן ומארח אותן"],
+    ["t",15,"סתיו לבנה לוזון","מכון ויצמן למדע","עשור מתחת לאדמה: עשר שנים של מחקר על מיקוריזה בישראל"],
+    ["p",20,"פאנל סביבה ופטריות","ניצן בר שמואל (אוניברסיטת חיפה ומכון שמיר למחקר)",["שילי דור-חיים (קק״ל)","מרב לבל-וין (רשות הטבע והגנים)","ענבר שניצר (המשרד להגנת הסביבה)","שני גלייטמן (המארג)"]] ]},
+  psilo:{ name:"פסילוסיבין", room:AUD, chairs:"ירון דקל, אייל קורצבאום", items:[
+    ["t",15,"ירון דקל","מכון שמיר למחקר","אפיון גנומי ורגולטורי של גנים המעורבים בביוסינתזה של פסילוסיבין בפטריית Psilocybe cubensis"],
+    ["t",15,"אייל קורצבאום","מכון שמיר למחקר","השונות המפתיעה בין גופי פרי של זנים שונים ב-Psilocybe cubensis (פטריית קסם), ומעבר לגידול המיצליום של הזנים בביוריאקטור"],
+    ["t",15,"מיטל שבת-סימון",TH,"פטריות ברפואה: טיפול בפסילוסיבין להפחתת מדדי לחץ במודל דגי זברה"],
+    ["t",15,"אור שחר","המרכז לחקר חומרים פסיכדליים, הדסה עין כרם","הפטרייה השלמה עושה יותר: תמצית טבעית מול פסילוסיבין סינתטי, ומשם לטיפול ב-OCD"],
+    ["t",20,"דויד מאירי","הטכניון","צעדים בדרך לשימוש בפטריות פסילוסיבין להתוויות רפואיות"] ]},
+  plant:{ name:"הגנת הצומח", room:SHAMIR, chairs:"ליאור גור, מרי דפני ילין", items:[
+    ["t",15,"מרי דפני ילין","מיגל, מו״פ צפון","מנגנון הגנה באבוקדו: הפחתת נזקי פטריית הבוטריוספרה על ידי שימוש במווסת צמיחה GA3"],
+    ["t",15,"ליאור גור","מכון שמיר למחקר","משחקי מלחמה: אסטרטגיות התקפה ושרידות של פטריות פתוגניות ודרכי התגוננות"],
+    ["t",15,"אופיר דגני",TH,"יישום ידידותי לסביבה של טריכודרמה ואזוקסיסטרובין בשחרור איטי מחרסית, נגד מחלות בגידולי שדה"],
+    ["t",20,"דנה מנט","מכון וולקני","פטריות אנטומופתוגניות: אקולוגיה והדברה ביולוגית בחקלאות"],
+    ["t",15,"עומר פרנקל","מכון וולקני","אפיון אוכלוסיות פוזריום התוקפות גידולי כוסברה ושמיר בעונת הקיץ"] ]}
+};
+
+const ROWS = [
+  ["09:15–09:45","plain","התכנסות ורישום",AUD],
+  ["09:45–10:15","plain","דברי פתיחה",AUD],
+  ["10:15–10:55","keynote"],
+  ["10:55–11:10","brk","הפסקה"],
+  ["11:10–12:40","pair",["food","citizen"]],
+  ["12:40–13:25","brk poster","הפסקת צהריים ומושב פוסטרים"],
+  ["13:25–15:00","pair",["health","ecology"]],
+  ["15:00–15:15","brk","הפסקה"],
+  ["15:15–16:35","pair",["psilo","plant"]],
+  ["16:35–16:45","brk","הפסקה"],
+  ["16:45–17:00","plain","סיכום הכנס",AUD]
+];
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
+const item = it => it[0] === "p"
+  ? `<li class="panel"><span class="len">${it[1]}′</span><div><div class="ttl">${esc(it[2])}</div><div class="aff">מנחה: <b style="color:var(--ink)">${esc(it[3])}</b></div><ul>${it[4].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`
+  : `<li><span class="len">${it[1]}′</span><div><span class="who">${esc(it[2])}</span> <span class="aff">· ${esc(it[3])}</span>${it[4] ? `<div class="ttl">${esc(it[4])}</div>` : ""}${it[5] ? `<span class="en">${esc(it[5])}</span>` : ""}</div></li>`;
+const sess = id => { const s = S[id]; return `<section class="sess"><header><div class="room">${s.room}</div><h3>מושב: ${s.name}</h3></header><div class="chairs">יו״ר המושב: <b>${s.chairs}</b></div><ul class="talks">${s.items.map(item).join("")}</ul></section>`; };
+
+document.getElementById("day1").innerHTML = ROWS.map(([t, kind, a, b]) => {
+  let body;
+  if (kind === "pair") body = `<div class="pair">${a.map(sess).join("")}</div>`;
+  else if (kind === "keynote") body = `<div class="keynote"><div class="k">הרצאת מליאה · KEYNOTE</div><div class="t">“Lessons from Fungal Morphology for Development of Mycelium Materials”</div><div class="s">Prof. Philippe Amstislavski, PhD · Professor of Public Health, University of Alaska Anchorage</div><div class="r">${AUD}</div></div>`;
+  else if (kind === "plain") body = `<div class="plain"><b>${a}</b><small>${b}</small></div>`;
+  else body = `<div class="${kind}">${a}</div>`;
+  return `<div class="row"><div class="time">${t}</div>${body}</div>`;
+}).join("");
+</script>
+</body>
+</html>
