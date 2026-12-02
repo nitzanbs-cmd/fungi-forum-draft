@@ -63,7 +63,7 @@ h1{font-weight:800;color:var(--olive);font-size:clamp(28px,5vw,42px);line-height
 .chairs{background:var(--sand);padding:7px 18px;font-size:14px;color:var(--gold-dark)}
 .chairs b{color:var(--ink)}
 .talks{list-style:none;margin:0;padding:6px 0}
-.talks li{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 18px;border-bottom:1px solid #f1e8da}
+.talks li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:9px 18px;border-bottom:1px solid #f1e8da}
 .talks li:last-child{border-bottom:none}
 .len{font-weight:800;color:var(--gold-dark);font-size:14px;padding-top:2px}
 .who{font-weight:700}
@@ -205,14 +205,17 @@ const ROWS = [
 ];
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
+const hm = m => String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0");
+let clock = 0;
+const slot = it => { const a = clock; clock += it[1]; return `<span class="len" dir="ltr">${hm(a)}–${hm(clock)}</span>`; };
 const item = it => it[0] === "p"
-  ? `<li class="panel"><span class="len">${it[1]}′</span><div><div class="ttl">${esc(it[2])}</div><div class="aff">מנחה: <b style="color:var(--ink)">${esc(it[3])}</b></div><ul>${it[4].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`
-  : `<li><span class="len">${it[1]}′</span><div><span class="who">${esc(it[2])}</span> <span class="aff">· ${esc(it[3])}</span>${it[4] ? `<div class="ttl">${esc(it[4])}</div>` : ""}${it[5] ? `<span class="en">${esc(it[5])}</span>` : ""}</div></li>`;
-const sess = id => { const s = S[id]; return `<section class="sess"><header><div class="room">${s.room}</div><h3>מושב: ${s.name}</h3></header><div class="chairs">יו״ר המושב: <b>${s.chairs}</b></div><ul class="talks">${s.items.map(item).join("")}</ul></section>`; };
+  ? `<li class="panel">${slot(it)}<div><div class="ttl">${esc(it[2])}</div><div class="aff">מנחה: <b style="color:var(--ink)">${esc(it[3])}</b></div><ul>${it[4].map(x => `<li>${esc(x)}</li>`).join("")}</ul></div></li>`
+  : `<li>${slot(it)}<div><span class="who">${esc(it[2])}</span> <span class="aff">· ${esc(it[3])}</span>${it[4] ? `<div class="ttl">${esc(it[4])}</div>` : ""}${it[5] ? `<span class="en">${esc(it[5])}</span>` : ""}</div></li>`;
+const sess = (id, start) => { const s = S[id]; const [h, m] = start.split(":").map(Number); clock = h * 60 + m; return `<section class="sess"><header><div class="room">${s.room}</div><h3>מושב: ${s.name}</h3></header><div class="chairs">יו״ר המושב: <b>${s.chairs}</b></div><ul class="talks">${s.items.map(item).join("")}</ul></section>`; };
 
 document.getElementById("day1").innerHTML = ROWS.map(([t, kind, a, b]) => {
   let body;
-  if (kind === "pair") body = `<div class="pair">${a.map(sess).join("")}</div>`;
+  if (kind === "pair") body = `<div class="pair">${a.map(id => sess(id, t.slice(0, 5))).join("")}</div>`;
   else if (kind === "keynote") body = `<div class="keynote"><div class="k">הרצאת מליאה · KEYNOTE</div><div class="t">“Lessons from Fungal Morphology for Development of Mycelium Materials”</div><div class="s">Prof. Philippe Amstislavski, PhD · Professor of Public Health, University of Alaska Anchorage</div><div class="r">${AUD}</div></div>`;
   else if (kind === "plain") body = `<div class="plain"><b>${a}</b><small>${b}</small></div>`;
   else body = `<div class="${kind}">${a}</div>`;
